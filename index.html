@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free open-source business calculators for entrepreneurs and small businesses.">
+  <title>SmartGO | Open Business Tools</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #0b1120;
+      --card: #151e2f;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #34d399;
+    }
+
+    body.light {
+      color-scheme: light;
+      --background: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #059669;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+    }
+
+    header {
+      padding: 45px 20px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      font-size: 46px;
+      margin: 10px 0;
+      color: var(--accent);
+    }
+
+    header p {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 7px 14px;
+      border: 1px solid var(--accent);
+      border-radius: 20px;
+      font-size: 12px;
+      color: var(--accent);
+    }
+
+    main {
+      max-width: 1150px;
+      margin: auto;
+      padding: 30px 20px;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(
+        auto-fit, minmax(min(100%, 340px), 1fr)
+      );
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 25px;
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 22px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 7px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--background);
+      color: var(--text);
+      font-size: 16px;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #34d399;
+      color: #052e25;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #6ee7b7;
+    }
+
+    form button {
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    .result {
+      display: block;
+      margin-top: 20px;
+      padding: 16px;
+      min-height: 55px;
+      background: var(--background);
+      border-radius: 8px;
+      color: var(--accent);
+      line-height: 1.8;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    a {
+      color: var(--accent);
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <span class="badge">FREE & OPEN SOURCE</span>
+
+  <h1>SmartGO</h1>
+  <h2>Open Business Tools</h2>
+
+  <p>
+    Practical financial tools for entrepreneurs,
+    freelancers and small businesses.
+  </p>
+
+  <button type="button" onclick="toggleTheme()">
+    Switch theme
+  </button>
+</header>
+
+<main>
+
+  <h2>Business Dashboard</h2>
+  <p>Use the same currency for all monetary inputs.</p>
+
+  <div class="dashboard">
+
+    <section class="card">
+      <h2>Profit & Margin Calculator</h2>
+
+      <p>
+        Calculate your gross profit, profit margin
+        and markup per product.
+      </p>
+
+      <form id="profitForm">
+        <label for="cost">Product cost</label>
+        <input type="number" id="cost"
+          min="0" step="any" required>
+
+        <label for="price">Selling price</label>
+        <input type="number" id="price"
+          min="0.01" step="any" required>
+
+        <button type="submit">Calculate profit</button>
+
+        <output class="result" id="profitResult"
+          aria-live="polite">
+          Results will appear here.
+        </output>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Pricing Calculator</h2>
+
+      <p>
+        Determine your selling price based on
+        your desired gross profit margin.
+      </p>
+
+      <form id="pricingForm">
+        <label for="baseCost">Product cost</label>
+        <input type="number" id="baseCost"
+          min="0.01" step="any" required>
+
+        <label for="margin">Desired margin (%)</label>
+        <input type="number" id="margin"
+          min="0" max="99.99" step="any" required>
+
+        <button type="submit">Calculate price</button>
+
+        <output class="result" id="pricingResult"
+          aria-live="polite">
+          Results will appear here.
+        </output>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Break-even Calculator</h2>
+
+      <p>
+        Estimate how many units you need to sell
+        to cover your fixed costs.
+      </p>
+
+      <form id="breakEvenForm">
+        <label for="fixedCosts">Total fixed costs</label>
+        <input type="number" id="fixedCosts"
+          min="0" step="any" required>
+
+        <label for="variableCost">Variable cost per unit</label>
+        <input type="number" id="variableCost"
+          min="0" step="any" required>
+
+        <label for="unitPrice">Selling price per unit</label>
+        <input type="number" id="unitPrice"
+          min="0.01" step="any" required>
+
+        <button type="submit">Calculate break-even</button>
+
+        <output class="result" id="breakEvenResult"
+          aria-live="polite">
+          Results will appear here.
+        </output>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Discount Calculator</h2>
+
+      <p>
+        Calculate the final price and savings
+        after applying a discount.
+      </p>
+
+      <form id="discountForm">
+        <label for="originalPrice">Original price</label>
+        <input type="number" id="originalPrice"
+          min="0" step="any" required>
+
+        <label for="discount">Discount (%)</label>
+        <input type="number" id="discount"
+          min="0" max="100" step="any" required>
+
+        <button type="submit">Calculate discount</button>
+
+        <output class="result" id="discountResult"
+          aria-live="polite">
+          Results will appear here.
+        </output>
+      </form>
+    </section>
+
+  </div>
+
+</main>
+
+<footer>
+  <strong>SmartGO Open Business Tools</strong>
+  <br>
+  Version 0.1.0 | MIT License
+  <br>
+  Calculations are estimates and exclude taxes
+  unless included in your inputs.
+  <br>
+  <a href="https://github.com/aoaudiomusic/smartgo-open-business-tools">
+    View source code on GitHub
+  </a>
+</footer>
+
+<script>
+
+  function toggleTheme() {
+    document.body.classList.toggle("light");
+  }
+
+  function number(id) {
+    return document.getElementById(id).valueAsNumber;
+  }
+
+  function format(value) {
+    return Number.isFinite(value)
+      ? value.toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        })
+      : "Not available";
+  }
+
+  function showResult(id, text) {
+    document.getElementById(id).textContent = text;
+  }
+
+  document.getElementById("profitForm")
+    .addEventListener("submit", function(event) {
+
+      event.preventDefault();
+
+      const cost = number("cost");
+      const price = number("price");
+
+      const profit = price - cost;
+      const margin = (profit / price) * 100;
+
+      const markup = cost > 0
+        ? format((profit / cost) * 100) + "%"
+        : "Undefined (zero cost)";
+
+      showResult("profitResult",
+        "Gross profit: " + format(profit) +
+        "\nProfit margin: " + format(margin) + "%" +
+        "\nMarkup: " + markup
+      );
+    });
+
+  document.getElementById("pricingForm")
+    .addEventListener("submit", function(event) {
+
+      event.preventDefault();
+
+      const cost = number("baseCost");
+      const margin = number("margin");
+
+      const price = Math.ceil(
+        cost / (1 - margin / 100) * 100
+      ) / 100;
+
+      showResult("pricingResult",
+        "Recommended price: " + format(price) +
+        "\nGross profit: " + format(price - cost)
+      );
+    });
+
+  document.getElementById("breakEvenForm")
+    .addEventListener("submit", function(event) {
+
+      event.preventDefault();
+
+      const fixed = number("fixedCosts");
+      const variable = number("variableCost");
+      const price = number("unitPrice");
+
+      const contribution = price - variable;
+
+      if (contribution <= 0) {
+        showResult("breakEvenResult",
+          "Selling price must exceed variable cost."
+        );
+        return;
+      }
+
+      const units = Math.ceil(fixed / contribution);
+
+      showResult("breakEvenResult",
+        "Units required: " + units +
+        "\nSales revenue: " + format(units * price) +
+        "\nContribution per unit: " + format(contribution)
+      );
+    });
+
+  document.getElementById("discountForm")
+    .addEventListener("submit", function(event) {
+
+      event.preventDefault();
+
+      const price = number("originalPrice");
+      const discount = number("discount");
+
+      const savings = price * discount / 100;
+
+      showResult("discountResult",
+        "Final price: " + format(price - savings) +
+        "\nTotal savings: " + format(savings)
+      );
+    });
+
+</script>
+
+</body>
+</html>
